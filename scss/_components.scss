@@ -1,0 +1,11 @@
+@use "variables" as *;
+%chip{ display:inline-block; padding:.25rem .5rem; border-radius:999px; font-size:.9rem; }
+.chip-brand{ @extend %chip; background:rgba(15,118,110,.1); color:$brand; }
+.chip-dark{ @extend %chip; background:rgba(19,78,74,.1); color:$brand-2; }
+
+$spacers:(0:0,1:.25rem,2:.5rem,3:.75rem,4:1rem,5:1.25rem);
+@each $k,$v in $spacers{
+  .gap-#{$k}{ gap:$v; }
+  .p-#{$k}{ padding:$v; }
+  .mt-#{$k}{ margin-top:$v; }
+}

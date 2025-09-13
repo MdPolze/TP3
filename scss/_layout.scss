@@ -1,0 +1,63 @@
+@use "variables" as *;
+@use "mixins" as *;
+.nav-flex{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  flex-wrap:wrap;
+}
+
+.nav-links{
+  display:flex;
+  gap:.75rem;
+  flex-wrap:wrap;
+  a{
+    padding:.4rem .6rem;
+    border-radius:10px;
+    &[aria-current="page"],&:hover{
+      background:$brand;
+      color:#fff;
+    }
+  }
+}
+
+.hero{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:1rem;
+  align-items:center;
+  img{
+    width:100%;
+    height:auto;
+    border-radius:$radius;
+  }
+  .lead{
+    font-size:1.1rem;
+    color:$muted;
+  }
+}
+
+.grid-servicios{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1rem;
+}
+
+.card{
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:$radius;
+  padding:1rem;
+  transition:transform .15s ease, box-shadow .15s ease;
+  &:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 22px rgba(0,0,0,.08);
+  }
+}
+
+.cta-btn{ @include btn-outline($brand); }
+
+@include respond($bp-md){
+  .hero{ grid-template-columns:1fr; }
+}

@@ -1,0 +1,19 @@
+@use "variables" as *;
+@mixin respond($max){
+  @media (max-width:$max){
+    @content;
+  }
+}
+
+@mixin btn-outline($c){
+  border:2px solid $c;
+  padding:.6rem 1rem;
+  border-radius:$radius;
+  font-weight:600;
+  color:$c;
+  background:transparent;
+  transition:background .2s ease,color .2s ease,transform .1s ease;
+  &:hover{ background:$c; color:#fff; }
+  &:active{ transform:scale(.98); }
+  &:disabled{ opacity:.6; cursor:not-allowed; }
+}
